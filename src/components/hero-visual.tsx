@@ -97,7 +97,7 @@ export const HeroVisual: FC = () => {
       aria-hidden>
       <div className="pointer-events-none absolute inset-0 -z-10">
         <OrbitRing />
-        <UiPrimitives />
+        {/* <UiPrimitives /> */}
         {toolBadges.map(({ icon: Icon, position, motion }) => (
           <span key={position} className={`absolute ${position} ${motion}`}>
             <span className="flex size-10 items-center justify-center rounded-full border border-accent/40 bg-background/70 text-accent backdrop-blur-sm">
