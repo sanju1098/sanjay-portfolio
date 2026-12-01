@@ -1,6 +1,6 @@
 import type { FC } from "react";
 import { orbitIcons } from "@/content/home";
-import { Check, Database, Keyboard } from "lucide-react";
+import { Database, Keyboard } from "lucide-react";
 import { ClaudeIcon } from "./icons/brand-icons";
 
 const drift = {
@@ -36,34 +36,34 @@ const OrbitRing: FC = () => (
   </div>
 );
 
-const UiPrimitives: FC = () => (
-  <div className="absolute top-1 left-[2%] flex items-center gap-4">
-    <span className={drift.b}>
-      <span className="flex h-6 w-11 items-center rounded-full bg-accent p-0.5">
-        <span className="ml-auto size-5 rounded-full bg-accent-foreground" />
-      </span>
-    </span>
+// const UiPrimitives: FC = () => (
+//   <div className="absolute top-1 left-[2%] flex items-center gap-4">
+//     <span className={drift.b}>
+//       <span className="flex h-6 w-11 items-center rounded-full bg-accent p-0.5">
+//         <span className="ml-auto size-5 rounded-full bg-accent-foreground" />
+//       </span>
+//     </span>
 
-    <span className={drift.d}>
-      <span className="flex size-6 items-center justify-center rounded-md border-2 border-accent bg-accent/15 text-accent">
-        <Check className="size-4" strokeWidth={3} aria-hidden />
-      </span>
-    </span>
+//     <span className={drift.d}>
+//       <span className="flex size-6 items-center justify-center rounded-md border-2 border-accent bg-accent/15 text-accent">
+//         <Check className="size-4" strokeWidth={3} aria-hidden />
+//       </span>
+//     </span>
 
-    <span className={drift.a}>
-      <span className="flex h-9 w-24 items-center rounded-md border border-border bg-background px-2.5 font-mono text-[11px] text-muted-foreground">
-        name
-        <span className="ml-0.5 h-4 w-0.5 animate-pulse bg-accent motion-reduce:animate-none" />
-      </span>
-    </span>
+//     <span className={drift.a}>
+//       <span className="flex h-9 w-24 items-center rounded-md border border-border bg-background px-2.5 font-mono text-[11px] text-muted-foreground">
+//         name
+//         <span className="ml-0.5 h-4 w-0.5 animate-pulse bg-accent motion-reduce:animate-none" />
+//       </span>
+//     </span>
 
-    <span className={drift.e}>
-      <span className="relative block size-9 rounded-md border border-border bg-panel">
-        <span className="absolute -inset-1.5 animate-pulse rounded-lg border-2 border-accent motion-reduce:animate-none" />
-      </span>
-    </span>
-  </div>
-);
+//     <span className={drift.e}>
+//       <span className="relative block size-9 rounded-md border border-border bg-panel">
+//         <span className="absolute -inset-1.5 animate-pulse rounded-lg border-2 border-accent motion-reduce:animate-none" />
+//       </span>
+//     </span>
+//   </div>
+// );
 
 const Keycaps: FC = () => (
   <div className="absolute right-0 bottom-2 flex items-end gap-2">
