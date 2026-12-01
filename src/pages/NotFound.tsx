@@ -21,7 +21,7 @@ const NotFound = () => {
       />
 
       <div
-        className="animate-ambient-breathe pointer-events-none absolute inset-x-0 top-1/2 mx-auto h-96 w-[min(800px,90%)] -translate-y-1/2 rounded-full bg-accent/15 blur-3xl motion-reduce:animate-none"
+        className="animate-ambient-breathe pointer-events-none absolute inset-x-0 top-1/2 mx-auto h-96 w-[min(800px,90%)] -translate-y-1/2 rounded-full motion-reduce:animate-none"
         aria-hidden
       />
 

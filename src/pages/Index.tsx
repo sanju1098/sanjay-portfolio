@@ -120,7 +120,7 @@ const Index: FC = () => (
       <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch">
         <div className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-panel p-7 md:p-10">
           <div
-            className="pointer-events-none absolute -top-20 -right-20 size-80 rounded-full bg-accent/10 blur-[100px]"
+            className="pointer-events-none absolute -top-20 -right-20 size-80 rounded-full"
             aria-hidden
           />
 
@@ -234,7 +234,7 @@ const Index: FC = () => (
     <section className="px-6 py-12" aria-labelledby="experience-heading">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-xl border border-border bg-panel p-7 md:p-10">
         <div
-          className="pointer-events-none absolute -top-20 -right-20 size-72 rounded-full bg-accent/10 blur-[100px]"
+          className="pointer-events-none absolute -top-20 -right-20 size-72 rounded-full"
           aria-hidden
         />
 
@@ -337,7 +337,7 @@ const Index: FC = () => (
     <section className="px-6 py-12" aria-labelledby="contact-heading">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-xl border border-border bg-panel p-8 md:p-12">
         <div
-          className="pointer-events-none absolute -top-32 -right-20 size-96 rounded-full bg-accent/10 blur-[120px]"
+          className="pointer-events-none absolute -top-32 -right-20 size-96 rounded-full"
           aria-hidden
         />
 
