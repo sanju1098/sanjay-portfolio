@@ -2,6 +2,7 @@ import { Github, Zap } from "lucide-react";
 
 type Project = {
   name: string;
+  featuredRank?: number;
   subtitle: string;
   description: string;
   live?: string;
@@ -29,30 +30,38 @@ export const workProfiles = [
 
 export const projects: Project[] = [
   {
-    name: "AstraMind – RAG PDF Chatbot",
-    subtitle: "Retrieval Augmented Generation",
-    repo: "https://github.com/sanju1098/astramind-rag-chatbot",
+    name: "AstraMind – AI-Powered RAG Platform",
+    featuredRank: 1,
+    subtitle: "PDF question answering with RAG",
+    live: "https://astramind-rag.vercel.app",
+    repo: "https://github.com/sanju1098/astramind-rag",
     images: [
       {
-        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1791707366/0bd9a13c-bb04-49d8-8f71-e4634ad852a9.png",
+        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1796465305/807f378f-1d17-4257-8c34-2ff4cfa4edcd.png",
         alt: "AstraMind - Home Page",
       },
       {
-        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1791708342/de172949-d252-4175-a0aa-fdf202b48c05.png",
-        alt: "AstraMind - About Page",
-      },
-      {
-        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1791707838/ddae6ff2-6f55-4ebe-b01f-a5a05c6bec69.png",
+        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1796465311/55fa8ccd-5836-4566-9d14-96c7e3b30d56.png",
         alt: "AstraMind - Chat Page",
       },
       {
-        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1791708187/ac09cfc2-9a64-4701-ac2f-49fa1325d09b.png",
+        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1796465565/7919d401-e44a-42d7-b2d5-36d845538ce9.png",
         alt: "AstraMind - Upload Page",
+      },
+      {
+        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1796465587/24fdd4de-7690-4429-9f17-698c021f9c67.png",
+        alt: "AstraMind - About Page",
       },
     ],
     description:
-      "Full-stack RAG chatbot that answers questions from uploaded PDFs. Documents are parsed, chunked, and embedded with Gemini, stored in Neon, and retrieved through cosine-similarity vector search (HNSW index) to ground streamed responses. Includes a paginated document library with cascade delete and Drizzle-managed migrations.",
-    category: ["Full-Stack", "AI/RAG", "Next.js", "Vector Search"],
+      "Full-stack RAG app for asking questions about your own PDFs. Uploads are processed in the background with Vercel Workflow: text is extracted, chunked, embedded with Gemini, and stored in Neon PostgreSQL with pgvector. Answers are grounded in the closest passages found by cosine-similarity search and streamed from Groq. Includes email/password auth, per-user document isolation, upload limits, rate limiting, retries with job recovery, and scheduled cleanup with Vercel Cron.",
+    category: [
+      "Full-Stack",
+      "Generative AI",
+      "AI/RAG",
+      "Vector Search",
+      "Serverless",
+    ],
     stack: [
       "Next.js 16",
       "React 19",
@@ -61,13 +70,20 @@ export const projects: Project[] = [
       "ShadCN UI",
       "Vercel AI SDK",
       "Google Gemini",
-      "Neon",
+      "Groq",
+      "Neon PostgreSQL",
+      "pgvector",
       "Drizzle ORM",
-      "LangChain",
+      "LangChain Text Splitters",
+      "Better Auth",
+      "Zod",
+      "Vercel Workflow",
+      "Vercel Cron",
     ],
   },
   {
     name: "Store MFE – Micro Frontend App",
+    featuredRank: 2,
     subtitle: "Webpack Module Federation",
     live: "https://store-web-mfe.vercel.app/",
     repo: "https://github.com/sanju1098/micro-frontend-application",
@@ -90,7 +106,7 @@ export const projects: Project[] = [
       },
     ],
     description:
-      "Online store built as a micro frontend application: a React shell loads four independently deployed remotes (product, cart, orders, user) at runtime with Webpack 5 Module Federation. Remotes communicate through typed browser events and shared storage helpers, backed by a shared workspace package for components, types, and a Tailwind v4 theme. A remote that fails to load shows a fallback instead of breaking the app. Includes multi-stage Docker builds served by nginx and per-app Vercel deployments.",
+      "Online store built as a micro frontend app. A React shell loads four independently deployed remotes (product, cart, orders, user) at runtime with Webpack 5 Module Federation. Remotes communicate through a backward-compatible contract of typed browser events and storage helpers, with shared components, types and a Tailwind v4 theme in one npm workspace package. A remote that fails to load shows a fallback with a Reload button instead of breaking the app. Products come from DummyJSON, and cart, orders and profile data live in localStorage. Each app has its own Vercel deployment, and multi-stage Docker builds are served by nginx.",
     category: [
       "Micro Frontend",
       "Webpack",
@@ -112,31 +128,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "Incident Management System",
-    subtitle: "Incident management API",
-    repo: "https://github.com/sanju1098/incident-management-system",
-    images: [
-      {
-        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1788337601/f34b4e34-d9bd-4d0e-98f4-4c696aabf54c.png",
-        alt: "Incident Management System API",
-      },
-    ],
-    description:
-      "Backend API for incident management with JWT authentication, refresh tokens, role-based access control, user and team management, file uploads, validation, and protected REST endpoints.",
-    category: ["Backend", "Node.js", "Express"],
-    stack: [
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Mongoose",
-      "JWT",
-      "Zod",
-      "Cloudinary",
-      "REST APIs",
-    ],
-  },
-  {
     name: "PromptStack",
+    featuredRank: 3,
     subtitle: "AI prompt management platform",
     live: "https://prompt-stack-ai.vercel.app",
     repo: "https://github.com/sanju1098/prompt-stack",
@@ -167,11 +160,11 @@ export const projects: Project[] = [
       },
     ],
     description:
-      "Full-stack AI prompt management platform for creating, organizing, searching, testing, and reusing prompt templates. Includes dynamic variables, a template marketplace, workspace analytics, and an interactive playground powered by Gemini and Groq.",
+      "Full-stack prompt library and playground for creating, organizing, searching and reusing AI prompt templates. Templates support dynamic variables like {{topic}} and can be run live against Gemini or Groq in an interactive playground. Includes a template marketplace with fork-to-library, prompt detail pages with integration snippets, and workspace analytics for prompts, templates, runs and provider usage. Data is stored in MongoDB.",
     category: ["Full-Stack", "AI", "Next.js"],
     stack: [
-      "Next.js",
-      "React",
+      "Next.js 16",
+      "React 19",
       "TypeScript",
       "Tailwind CSS",
       "ShadCN UI",
@@ -182,25 +175,93 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "Next Auth App",
-    subtitle: "Full-stack authentication with NextAuth & MongoDB",
-    repo: "https://github.com/sanju1098/next-auth-app",
+    name: "Weather Forecast",
+    subtitle: "Real-time weather dashboard",
+    live: "https://weather-forecast-vui.vercel.app/",
+    repo: "https://github.com/sanju1098/React-Weather",
     images: [
       {
-        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1788357963/1f1aaf19-c305-40c3-912a-7069767c98fe.png",
-        alt: "Next Auth App",
+        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1789275534/0320a567-de7b-4954-8c6e-b1d69945fbc1.png",
+        alt: "Weather forecast - Home",
+      },
+      {
+        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1789275677/8d680d3e-e397-41df-96c2-4669b5dfd306.png",
+        alt: "Weather forecast - Temperatur1",
+      },
+      {
+        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1789275715/ca51b830-0d7f-47b2-9101-76be863e1111.png",
+        alt: "Weather forecast - Temperatur2",
+      },
+      {
+        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1789275855/1b074e63-e36a-4b2e-8566-01583a5b092e.png",
+        alt: "Weather forecast - Temperatur3",
       },
     ],
     description:
-      "A Next.js authentication example using NextAuth and MongoDB with Mongoose. Includes registration, login, profile editing, and a protected dashboard.",
+      "Weather dashboard for any city with current conditions, a 5-day forecast and air quality (AQI, PM2.5, PM10, NO₂, O₃) with health guidance, fetched in parallel from three OpenWeather APIs. Backgrounds change with the weather, errors show clear messages with retry, and the UI is responsive with keyboard support, ARIA labels and reduced-motion handling aimed at WCAG 2.1 AA.",
     stack: [
-      "Next.js",
+      "React 19",
       "TypeScript",
-      "NextAuth.js",
+      "Vite",
+      "Material UI",
+      "Tailwind CSS",
+      "TanStack Query",
+      "React Router",
+      "OpenWeather API",
+    ],
+  },
+  {
+    name: "BookTheShow",
+    subtitle: "Movie and theater ticket booking platform",
+    live: "https://booktheshow.vercel.app/",
+    repo: "https://github.com/sanju1098/booktheshow",
+    images: [
+      {
+        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1788352146/cb89172a-0080-4bb6-bf45-2563d01e2d0e.png",
+        alt: "BookTheShow - Home Page",
+      },
+      {
+        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1788352160/bef2d66b-37dc-47d3-ba50-8457a2f49080.png",
+        alt: "BookTheShow - Booking Page",
+      },
+    ],
+    description:
+      "BookMyShow-inspired movie ticket booking app for discovering movies and theaters across multiple cities and languages. Guests can browse freely, and signed-in users (Firebase Auth) can book tickets, keep wishlists, view booking history and get QR-based bookings.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "SCSS",
+      "Firebase",
+      "Firebase Auth",
+      "ShadCN UI",
+    ],
+  },
+  {
+    name: "Incident Management System",
+    subtitle: "Incident management API",
+    repo: "https://github.com/sanju1098/incident-management-system",
+    images: [
+      {
+        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1788337601/f34b4e34-d9bd-4d0e-98f4-4c696aabf54c.png",
+        alt: "Incident Management System API",
+      },
+    ],
+    description:
+      "Backend REST API for an incident management system. Implements JWT authentication with access tokens and HttpOnly refresh-token cookies, role-based access control (Admin, Manager, Developer, Viewer), user and team management, and Cloudinary file uploads. Requests are validated with Zod and protected with Helmet, CORS and rate limiting. Incident tracking, comments and notifications are the next modules.",
+    category: ["Backend", "Node.js", "Express"],
+    stack: [
+      "Node.js",
+      "Express 5",
       "MongoDB",
       "Mongoose",
-      "Tailwind CSS",
-      "bcryptjs",
+      "JWT",
+      "Zod",
+      "Cloudinary",
+      "Multer",
+      "Helmet",
+      "REST APIs",
     ],
   },
   {
@@ -227,12 +288,14 @@ export const projects: Project[] = [
       },
     ],
     description:
-      "Lightweight AI chat application with streaming responses, file and image attachments, model selection, reasoning and source displays, and reusable conversational UI components.",
+      "Lightweight AI chat app powered by Gemini 2.5 Flash, with streaming responses, drag-and-drop or paste attachments (images and PDFs render in the chat), model switching in the composer, suggested prompts, and optional reasoning and sources displays. Built from reusable chat components (prompt input, conversation, message, response, sources, loader) on the Vercel AI SDK.",
     stack: [
       "Next.js",
       "TypeScript",
       "Tailwind CSS",
-      "AI SDK",
+      "Vercel AI SDK",
+      "AI Elements",
+      "Gemini 2.5 Flash",
       "Radix UI",
       "Lucide React",
     ],
@@ -261,7 +324,7 @@ export const projects: Project[] = [
       },
     ],
     description:
-      "AI-powered workspace combining text generation, image analysis, and interactive chat capabilities in a responsive interface powered by the Gemini API.",
+      "AI workspace with three tools in one streaming-platform-inspired interface: a text generator for articles and creative content, an image analyzer for visual insights, and an interactive AI chat assistant, all powered by the Gemini API. Fully responsive.",
     stack: [
       "React",
       "TypeScript",
@@ -295,43 +358,16 @@ export const projects: Project[] = [
       },
     ],
     description:
-      "AI-powered travel planning application that generates personalized itineraries based on destination, dates, budget, interests, and trip type using Google Gemini.",
+      "AI travel planner that generates a personalized itinerary from destination, dates, budget, interests and trip type, including recommended activities, stays and dining, using Google Gemini 2.5 Flash. Responsive Material UI and Tailwind interface with date pickers and React Query for request handling.",
     stack: [
-      "React",
+      "React 19",
       "TypeScript",
       "Vite",
       "Material UI",
       "Tailwind CSS",
+      "React Router",
       "React Query",
-      "Gemini API",
-    ],
-  },
-  {
-    name: "BookTheShow",
-    subtitle: "Movie and theater ticket booking platform",
-    live: "https://booktheshow.vercel.app/",
-    repo: "https://github.com/sanju1098/booktheshow",
-    images: [
-      {
-        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1788352146/cb89172a-0080-4bb6-bf45-2563d01e2d0e.png",
-        alt: "BookTheShow - Home Page",
-      },
-      {
-        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1788352160/bef2d66b-37dc-47d3-ba50-8457a2f49080.png",
-        alt: "BookTheShow - Booking Page",
-      },
-    ],
-    description:
-      "Responsive movie ticket booking platform for discovering movies and theaters across multiple cities and languages, with authentication, seat booking, wishlists, QR-based bookings, and booking history.",
-    stack: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS",
-      "SCSS",
-      "Firebase",
-      "Firebase Auth",
-      "ShadCN UI",
+      "Gemini 2.5 Flash",
     ],
   },
   {
@@ -347,41 +383,29 @@ export const projects: Project[] = [
       },
     ],
     description:
-      "Lightweight TypeScript utility package providing sleep and delayed function execution helpers for testing, animations, asynchronous workflows, and controlled execution timing.",
+      "Small, fully typed utility package for JavaScript and TypeScript. Provides a Promise-based sleep(ms) to pause async code and withDelay(fn, ms) to run a function after a delay, useful for tests, animations and timing control. Published on npm and bundled with Rollup.",
     stack: ["TypeScript", "JavaScript", "Node.js", "npm", "Rollup"],
   },
   {
-    name: "Weather Forecast",
-    subtitle: "Real-time weather dashboard",
-    live: "https://weather-forecast-vui.vercel.app/",
-    repo: "https://github.com/sanju1098/React-Weather",
+    name: "Next Auth App",
+    subtitle: "Full-stack authentication with NextAuth & MongoDB",
+    repo: "https://github.com/sanju1098/next-auth-app",
     images: [
       {
-        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1789275534/0320a567-de7b-4954-8c6e-b1d69945fbc1.png",
-        alt: "Weather forecast dashboard screenshot",
-      },
-      {
-        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1789275677/8d680d3e-e397-41df-96c2-4669b5dfd306.png",
-        alt: "Weather forecast dashboard screenshot",
-      },
-      {
-        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1789275715/ca51b830-0d7f-47b2-9101-76be863e1111.png",
-        alt: "Weather forecast dashboard screenshot",
-      },
-      {
-        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1789275855/1b074e63-e36a-4b2e-8566-01583a5b092e.png",
-        alt: "Weather forecast dashboard screenshot",
+        src: "https://res.cloudinary.com/dwsalphhy/image/upload/v1788357963/1f1aaf19-c305-40c3-912a-7069767c98fe.png",
+        alt: "Next Auth App",
       },
     ],
     description:
-      "Weather dashboard with current conditions, a five-day forecast, and air quality monitoring (AQI, PM2.5, PM10, NO₂, O₃), backed by the OpenWeather API.",
+      "Authentication example built with the Next.js App Router and NextAuth v5. Includes registration, email/password login, profile editing and a protected dashboard, with users stored in MongoDB through Mongoose.",
     stack: [
-      "React",
+      "Next.js",
       "TypeScript",
-      "Vite",
-      "Material UI",
+      "NextAuth.js v5",
+      "MongoDB",
+      "Mongoose",
       "Tailwind CSS",
-      "TanStack Query",
+      "bcryptjs",
     ],
   },
 ];

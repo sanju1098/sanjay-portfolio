@@ -28,6 +28,10 @@ const HeroBackdrop = lazy(() =>
   import("@/components/hero-backdrop").then(m => ({ default: m.HeroBackdrop })),
 );
 
+const featuredProjects = projects
+  .filter(p => p.featuredRank)
+  .sort((a, b) => a.featuredRank! - b.featuredRank!);
+
 const Index: FC = () => (
   <>
     <section
@@ -327,7 +331,7 @@ const Index: FC = () => (
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          {projects.slice(0, 3).map(project => (
+          {featuredProjects?.map(project => (
             <ProjectCard key={project.name} project={project} />
           ))}
         </div>
